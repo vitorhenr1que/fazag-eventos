@@ -1,5 +1,6 @@
 'use client'
 
+import { textoComMarcaAtual } from '@/lib/unifazag'
 import React, { useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
@@ -85,7 +86,7 @@ export default function AdminLayout({
             {/* Sidebar */}
             <aside className="w-64 bg-slate-900 text-white flex flex-col">
                 <div className="p-6 text-xl font-bold border-b border-slate-800">
-                    Admin FAZAG
+                    Admin UNIFAZAG
                 </div>
                 <nav className="flex-1 p-4 space-y-2">
                     {[
@@ -113,7 +114,7 @@ export default function AdminLayout({
                 <header className="h-16 bg-white border-b flex items-center px-8 justify-between shadow-sm">
                     <h2 className="font-semibold text-slate-700">Painel de Controle</h2>
                     <div className="flex items-center gap-4">
-                        <span className="text-sm text-slate-500">{session.nome} · {session.permissoes ? 'Acesso personalizado' : adminRoleLabels[session.role]}</span>
+                        <span className="text-sm text-slate-500">{textoComMarcaAtual(session.nome)} · {session.permissoes ? 'Acesso personalizado' : adminRoleLabels[session.role]}</span>
                     </div>
                 </header>
                 <div className="p-8">

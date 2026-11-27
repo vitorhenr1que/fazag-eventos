@@ -43,7 +43,7 @@ interface CertificateEditorProps {
 
 const MOCK_DATA = {
     NOME_ALUNO: "João da Silva Sauro",
-    NOME_EVENTO: "I Simpósio de Tecnologia Fazag",
+    NOME_EVENTO: "I Simpósio de Tecnologia UNIFAZAG",
     DATA: "14/02/2026",
     DATA_EXTENSO: "14 de fevereiro de 2026",
     CARGA_HORARIA: "20"

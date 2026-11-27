@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { Lilita_One, Shrikhand } from 'next/font/google'
 import styles from './teaser.module.css'
 
@@ -17,7 +16,7 @@ const shrikhand = Shrikhand({
 })
 
 export const metadata: Metadata = {
-    title: 'A maior de todos os tempos | FAZAG',
+    title: 'A maior de todos os tempos | UNIFAZAG',
     description: 'A maior de todos os tempos está chegando.',
 }
 
@@ -77,14 +76,7 @@ export default function TeaserPage() {
             </h1>
 
             <header className={styles.header}>
-                <Image
-                    className={styles.logo}
-                    src="/fazag-logo-white.png"
-                    alt="FAZAG"
-                    width={4500}
-                    height={1200}
-                    priority
-                />
+                <span className={styles.brand}>UNIFAZAG</span>
             </header>
 
             <div className={styles.grain} aria-hidden="true" />

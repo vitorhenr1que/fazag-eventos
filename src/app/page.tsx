@@ -36,7 +36,7 @@ export default function LandingPage() {
                 <div className="container mx-auto px-6 lg:px-8">
                     <div className="mx-auto max-w-2xl text-center">
                         <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
-                            Portal de Eventos <span className="text-primary">FAZAG</span>
+                            Portal de Eventos <span className="text-primary">UNIFAZAG</span>
                         </h1>
                         <p className="mt-6 text-lg leading-8 text-slate-300">
                             Participe das melhores palestras, workshops e eventos acadêmicos.
@@ -53,7 +53,7 @@ export default function LandingPage() {
                                     <Dialog.Overlay className="fixed inset-0 z-50 bg-slate-900/60" />
                                     <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6 shadow-xl sm:p-8">
                                         <Dialog.Title className="pr-8 text-2xl font-bold tracking-tight text-slate-900">
-                                            Você já é aluno da FAZAG?
+                                            Você já é aluno da UNIFAZAG?
                                         </Dialog.Title>
                                         <Dialog.Description className="mt-3 text-sm leading-6 text-slate-600">
                                             Escolha uma opção para continuar sua inscrição nos eventos.
@@ -174,8 +174,8 @@ export default function LandingPage() {
 
             <footer className="bg-white border-t py-12">
                 <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-slate-500 text-sm">
-                    <div className="font-bold text-xl text-primary">FAZAG Events</div>
-                    <div>© {new Date().getFullYear()} Faculdade de Guanambi. Todos os direitos reservados.</div>
+                    <div className="font-bold text-xl text-primary">Eventos UNIFAZAG</div>
+                    <div>© {new Date().getFullYear()} UNIFAZAG. Todos os direitos reservados.</div>
                     <div className="flex gap-6">
                         <Link href="/admin/login" className="hover:text-primary">Painel Admin</Link>
                     </div>

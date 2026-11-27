@@ -11,6 +11,7 @@ import Link from 'next/link'
 import R2ImageUploader from '@/components/admin/R2ImageUploader'
 import CertificateEditor from '@/components/admin/CertificateEditor'
 import { CERTIFICATE_DEFAULT_TEMPLATE_STORAGE_KEY } from '@/lib/certificate-utils'
+import { textoComMarcaAtual } from '@/lib/unifazag'
 
 type TipoAtividade = {
     id: string
@@ -190,13 +191,13 @@ export default function NovoEventoPage() {
                                     <option value="">Selecione o tipo de atividade</option>
                                     {tiposAtividade.map((tipo) => (
                                         <option key={tipo.id} value={tipo.id}>
-                                            {tipo.nome}
+                                            {textoComMarcaAtual(tipo.nome)}
                                         </option>
                                     ))}
                                 </select>
                                 {tipoAtividadeSelecionado && (
                                     <div className="mt-2 rounded border border-slate-100 bg-slate-50 p-3 text-xs text-slate-600">
-                                        <p>{tipoAtividadeSelecionado.descricao}</p>
+                                        <p>{textoComMarcaAtual(tipoAtividadeSelecionado.descricao)}</p>
                                         <p className="mt-2 font-semibold text-slate-700">
                                             Carga horária máxima: {tipoAtividadeSelecionado.cargaHorariaMaxima}h | Porcentagem anual: {tipoAtividadeSelecionado.porcentagemAnual}%
                                         </p>

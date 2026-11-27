@@ -6,6 +6,7 @@ import React, { useEffect, useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { apiFetch } from '@/lib/api-client'
+import { textoComMarcaAtual } from '@/lib/unifazag'
 import { toast } from 'sonner'
 import { Edit2, Loader2, Plus, Save, Trash2, X } from 'lucide-react'
 
@@ -101,7 +102,7 @@ export default function TiposAtividadePage() {
     }
 
     const handleDelete = async (tipo: TipoAtividade) => {
-        if (!confirm(`Excluir o tipo de atividade "${tipo.nome}"? Eventos vinculados ficarão sem tipo definido.`)) return
+        if (!confirm(`Excluir o tipo de atividade "${textoComMarcaAtual(tipo.nome)}"? Eventos vinculados ficarão sem tipo definido.`)) return
 
         const res = await apiFetch(`/api/admin/tipos-atividade/${tipo.id}`, {
             method: 'DELETE',
@@ -138,7 +139,7 @@ export default function TiposAtividadePage() {
                             <input
                                 required
                                 className="w-full p-2 border rounded focus:ring-2 focus:ring-primary/20 outline-none"
-                                value={formData.nome}
+                                value={textoComMarcaAtual(formData.nome)}
                                 onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
                             />
                         </div>
@@ -149,7 +150,7 @@ export default function TiposAtividadePage() {
                                 required
                                 rows={3}
                                 className="w-full p-2 border rounded focus:ring-2 focus:ring-primary/20 outline-none"
-                                value={formData.descricao}
+                                value={textoComMarcaAtual(formData.descricao)}
                                 onChange={(e) => setFormData({ ...formData, descricao: e.target.value })}
                             />
                         </div>
@@ -214,8 +215,8 @@ export default function TiposAtividadePage() {
                             tipos.map((tipo) => (
                                 <tr key={tipo.id} className="hover:bg-slate-50 transition">
                                     <td className="px-6 py-4">
-                                        <p className="font-semibold text-slate-800">{tipo.nome}</p>
-                                        <p className="mt-1 max-w-3xl text-xs text-slate-500">{tipo.descricao}</p>
+                                        <p className="font-semibold text-slate-800">{textoComMarcaAtual(tipo.nome)}</p>
+                                        <p className="mt-1 max-w-3xl text-xs text-slate-500">{textoComMarcaAtual(tipo.descricao)}</p>
                                     </td>
                                     <td className="px-6 py-4 text-sm text-slate-600">{tipo.cargaHorariaMaxima}h</td>
                                     <td className="px-6 py-4 text-sm text-slate-600">{tipo.porcentagemAnual}%</td>

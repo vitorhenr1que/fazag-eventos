@@ -1,4 +1,4 @@
-# Sistema de Eventos Universitários (FAZAG)
+# Sistema de Eventos Universitários (UNIFAZAG)
 
 Este projeto é um sistema completo de gestão de eventos acadêmicos, permitindo que alunos se inscrevam em eventos principais e subeventos (workshops, palestras), realizem check-in e emitam certificados automaticamente. O painel administrativo permite criar e gerenciar eventos.
 

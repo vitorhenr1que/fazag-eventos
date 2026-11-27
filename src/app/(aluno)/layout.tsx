@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button'
 const navigationLinks = [
     { href: '/eventos', label: 'Eventos' },
     { href: '/minhas-inscricoes', label: 'Minhas Inscrições' },
+    { href: '/meus-certificados', label: 'Certificados' },
 ]
 
 export default function AlunoLayout({
@@ -38,9 +39,9 @@ export default function AlunoLayout({
             <header className="border-b bg-white">
                 <div className="container mx-auto grid grid-cols-[1fr_auto] items-center px-4 md:grid-cols-[auto_1fr_auto] md:gap-8">
                     <Link href="/eventos" className="col-start-1 row-start-1 flex h-16 w-fit items-center text-xl font-bold text-primary">
-                        Eventos FAZAG
+                        Eventos UNIFAZAG
                     </Link>
-                    <nav aria-label="Área do aluno" className="col-span-2 row-start-2 grid grid-cols-2 gap-2 border-t pb-1 pt-1 text-sm font-medium md:col-span-1 md:col-start-2 md:row-start-1 md:flex md:gap-6 md:border-0 md:py-0">
+                    <nav aria-label="Área do aluno" className="col-span-2 row-start-2 grid grid-cols-3 gap-1 border-t py-1 text-sm font-medium md:col-span-1 md:col-start-2 md:row-start-1 md:flex md:gap-6 md:border-0 md:py-0">
                         {navigationLinks.map(({ href, label }) => (
                             <Link
                                 key={href}
@@ -70,7 +71,7 @@ export default function AlunoLayout({
             </main>
 
             <footer className="border-t py-6 text-center text-sm text-muted-foreground bg-white">
-                © {new Date().getFullYear()} Sistema de Eventos
+                © {new Date().getFullYear()} Eventos UNIFAZAG
             </footer>
             <Toaster richColors />
         </div>

@@ -39,13 +39,13 @@
     transform: translateX(-50%);
 }
 
-.logo {
-    display: block;
-    width: clamp(9rem, 17vw, 14rem);
-    height: auto;
-    object-fit: contain;
-    object-position: center;
-    animation: logoIn 1s 1.05s var(--ease-pop) both;
+.brand {
+    color: var(--white);
+    font-family: var(--font-lilita), sans-serif;
+    font-size: clamp(1.75rem, 3.2vw, 3rem);
+    letter-spacing: 0.035em;
+    line-height: 1;
+    animation: brandIn 1s 1.05s var(--ease-pop) both;
 }
 
 .eyebrow {
@@ -278,7 +278,7 @@
     mix-blend-mode: soft-light;
 }
 
-@keyframes logoIn {
+@keyframes brandIn {
     from { opacity: 0; transform: translateY(-1.25rem); }
     to { opacity: 1; transform: translateY(0); }
 }
@@ -354,10 +354,6 @@
 @media (max-width: 700px) {
     .teaser {
         padding: 1.25rem;
-    }
-
-    .logo {
-        width: clamp(8rem, 38vw, 10.5rem);
     }
 
     .eyebrow {

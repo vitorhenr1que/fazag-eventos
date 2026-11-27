@@ -9,6 +9,7 @@ import { toast } from 'sonner'
 import { Loader2, ArrowLeft, Save } from 'lucide-react'
 import Link from 'next/link'
 import { formatForInput } from '@/lib/utils'
+import { textoComMarcaAtual } from '@/lib/unifazag'
 import R2ImageUploader from '@/components/admin/R2ImageUploader'
 import CertificateEditor from '@/components/admin/CertificateEditor'
 
@@ -183,13 +184,13 @@ export default function EditarEventoPage() {
                                     <option value="">Selecione o tipo de atividade</option>
                                     {tiposAtividade.map((tipo) => (
                                         <option key={tipo.id} value={tipo.id}>
-                                            {tipo.nome}
+                                            {textoComMarcaAtual(tipo.nome)}
                                         </option>
                                     ))}
                                 </select>
                                 {tipoAtividadeSelecionado && (
                                     <div className="mt-2 rounded border border-slate-100 bg-slate-50 p-3 text-xs text-slate-600">
-                                        <p>{tipoAtividadeSelecionado.descricao}</p>
+                                        <p>{textoComMarcaAtual(tipoAtividadeSelecionado.descricao)}</p>
                                         <p className="mt-2 font-semibold text-slate-700">
                                             Carga horária máxima: {tipoAtividadeSelecionado.cargaHorariaMaxima}h | Porcentagem anual: {tipoAtividadeSelecionado.porcentagemAnual}%
                                         </p>

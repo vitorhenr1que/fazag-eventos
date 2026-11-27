@@ -1,5 +1,6 @@
 'use client'
 
+import { textoComMarcaAtual } from '@/lib/unifazag'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Plus, ShieldCheck, Users, Search } from 'lucide-react'
 import { toast } from 'sonner'
@@ -65,7 +66,7 @@ export default function UsuariosPage() {
         } catch (err) { toast.error(err instanceof Error ? err.message : 'Erro de conexão.') }
         finally { setSaving(false) }
     }
-    const matches = usuarios.filter(user => `${user.nome} ${user.email}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()))
+    const matches = usuarios.filter(user => `${textoComMarcaAtual(user.nome)} ${user.email}`.toLocaleLowerCase().includes(textoComMarcaAtual(query).toLocaleLowerCase()))
     const config = form.permissoes
 
     return <div className="space-y-6">
@@ -78,13 +79,13 @@ export default function UsuariosPage() {
             <section className="overflow-hidden rounded-xl border bg-white shadow-sm" aria-label="Usuários cadastrados">
                 <div className="border-b p-5"><h2 className="flex items-center gap-2 font-semibold"><Users size={18} /> Contas do painel <span className="ml-auto text-sm text-slate-400">{usuarios.length}</span></h2><label className="mt-4 flex items-center gap-2 rounded-lg border px-3"><Search size={16} className="text-slate-400" /><input aria-label="Buscar usuário por nome ou e-mail" className="min-w-0 flex-1 py-2 text-sm outline-none" placeholder="Buscar nome ou e-mail" value={query} onChange={e => setQuery(e.target.value)} /></label></div>
                 <div className="max-h-[760px] overflow-y-auto divide-y">{loading ? <p role="status" className="p-6 text-slate-500">Carregando usuários...</p> : matches.length ? matches.map(user => <button key={user.id} disabled={saving} onClick={() => edit(user)} aria-pressed={selected === user.id} className={`w-full border-l-4 p-5 text-left transition hover:bg-slate-50 focus-visible:outline-primary ${selected === user.id ? 'border-l-primary bg-slate-50' : 'border-l-transparent'}`}>
-                    <div className="flex items-center justify-between gap-2"><span className="font-semibold text-slate-800">{user.nome}</span><span className={`rounded-full px-2 py-1 text-xs font-medium ${user.ativo ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>{user.ativo ? 'Ativo' : 'Inativo'}</span></div><p className="mt-1 break-all text-sm text-slate-500">{user.email}</p><p className="mt-3 text-xs text-slate-500">{user.permissoes ? `Personalizado · ${user.permissoes.acesso === 'EDITAR' ? 'Edição' : user.permissoes.acesso === 'PERSONALIZAR' ? 'Ações selecionadas' : 'Somente leitura'}` : adminRoleLabels[user.role]}{user.id === session.id ? ' · Você' : ''}</p>
+                    <div className="flex items-center justify-between gap-2"><span className="font-semibold text-slate-800">{textoComMarcaAtual(user.nome)}</span><span className={`rounded-full px-2 py-1 text-xs font-medium ${user.ativo ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>{user.ativo ? 'Ativo' : 'Inativo'}</span></div><p className="mt-1 break-all text-sm text-slate-500">{user.email}</p><p className="mt-3 text-xs text-slate-500">{user.permissoes ? `Personalizado · ${user.permissoes.acesso === 'EDITAR' ? 'Edição' : user.permissoes.acesso === 'PERSONALIZAR' ? 'Ações selecionadas' : 'Somente leitura'}` : adminRoleLabels[user.role]}{user.id === session.id ? ' · Você' : ''}</p>
                 </button>) : <p className="p-6 text-slate-500">Nenhum usuário encontrado.</p>}</div>
             </section>
             <form onSubmit={save} className="rounded-xl border bg-white shadow-sm">
                 <div className="border-b p-6"><h2 className="text-xl font-bold text-slate-800">{selected ? 'Editar usuário' : 'Criar usuário'}</h2><p className="mt-1 text-sm text-slate-500">As permissões são verificadas a cada acesso ao servidor.</p></div>
                 <fieldset disabled={saving || loading || !!error} className="space-y-6 p-6">
-                    <div className="grid gap-4 sm:grid-cols-2"><label className="text-sm font-medium">Nome<input required minLength={2} maxLength={120} autoComplete="name" className={field} value={form.nome} onChange={e => setForm({ ...form, nome: e.target.value })} /></label><label className="text-sm font-medium">E-mail<input type="email" required maxLength={190} autoComplete="email" className={field} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} /></label></div>
+                    <div className="grid gap-4 sm:grid-cols-2"><label className="text-sm font-medium">Nome<input required minLength={2} maxLength={120} autoComplete="name" className={field} value={textoComMarcaAtual(form.nome)} onChange={e => setForm({ ...form, nome: e.target.value })} /></label><label className="text-sm font-medium">E-mail<input type="email" required maxLength={190} autoComplete="email" className={field} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} /></label></div>
                     <label className="block text-sm font-medium">{selected ? 'Nova senha (opcional)' : 'Senha inicial'}<input type="password" required={!selected} minLength={8} maxLength={72} autoComplete="new-password" className={field} value={form.senha} onChange={e => setForm({ ...form, senha: e.target.value })} /><span className="mt-1 block text-xs font-normal text-slate-500">{selected ? 'Deixe em branco para manter a senha atual. ' : ''}Mínimo de 8 caracteres.</span></label>
                     <label className="flex items-center gap-3 text-sm"><input type="checkbox" disabled={ownAccount} checked={form.ativo} onChange={e => setForm({ ...form, ativo: e.target.checked })} className="h-4 w-4 accent-primary" /> Conta ativa <span className="text-xs text-slate-500">Desativar bloqueia também sessões abertas.</span></label>
                     <label className="block text-sm font-medium">Perfil de acesso<select disabled={ownAccount} className={field} value={config ? 'PERSONALIZADO' : form.role} onChange={e => { const value = e.target.value; setForm({ ...form, role: value === 'PERSONALIZADO' ? 'NUPPEX' : value as User['role'], permissoes: value === 'PERSONALIZADO' ? initialPermissions() : null }) }}>
